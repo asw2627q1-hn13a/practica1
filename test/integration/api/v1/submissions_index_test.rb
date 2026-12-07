@@ -38,7 +38,7 @@ class Api::V1::SubmissionsIndexTest < ActionDispatch::IntegrationTest
     get "/api/v1/submissions", params: { list: "ask" }, headers: @headers
     assert_response :success
     types = JSON.parse(@response.body).map { |s| s["submission_type"] }.uniq
-    assert_equal ["ask"], types
+    assert_equal [ "ask" ], types
   end
 
   test "an invalid list value answers 400" do
