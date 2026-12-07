@@ -39,8 +39,9 @@ gem "thruster", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
 gem "image_processing", "~> 2.0"
-# image_processing 2.x no longer installs it: Active Storage uses it to analyze uploaded images (libvips)
-gem "ruby-vips", "~> 2.2"
+# image_processing 2.x no longer installs it. Active Storage loads it only when it analyzes an
+# uploaded image (it needs libvips): require: false, so the app boots without libvips.
+gem "ruby-vips", "~> 2.2", require: false
 
 # login a través de GitHub
 gem "omniauth-github"
