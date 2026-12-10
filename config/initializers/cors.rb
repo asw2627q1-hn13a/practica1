@@ -3,6 +3,8 @@
 cors_origins = [
   "https://editor.swagger.io",
   "http://localhost:5173",
+  "http://localhost:5174",
+  "http://localhost:5175",
   "https://practica3-4lw9.onrender.com"
 ] + ENV.fetch("CORS_ORIGINS", "").split(",").map(&:strip).reject(&:empty?)
 
