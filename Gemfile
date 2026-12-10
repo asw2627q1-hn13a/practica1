@@ -24,9 +24,9 @@ gem "jbuilder"
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 
 # Use the database-backed adapters for Rails.cache, Active Job, and Action Cable
-#gem "solid_cache"
-#gem "solid_queue"
-#gem "solid_cable"
+# gem "solid_cache"
+# gem "solid_queue"
+# gem "solid_cable"
 
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
@@ -38,7 +38,10 @@ gem "kamal", require: false
 gem "thruster", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 2.0"
+# image_processing 2.x no longer installs it. Active Storage loads it only when it analyzes an
+# uploaded image (it needs libvips): require: false, so the app boots without libvips.
+gem "ruby-vips", "~> 2.2", require: false
 
 # login a través de GitHub
 gem "omniauth-github"

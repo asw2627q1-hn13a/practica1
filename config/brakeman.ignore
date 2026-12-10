@@ -1,0 +1,95 @@
+{
+  "ignored_warnings": [
+    {
+      "warning_type": "HTTP Verb Confusion",
+      "warning_code": 118,
+      "fingerprint": "644ef626b623b909859aec93c4cf7ce2f26df116b6ee2c7d0bd83999ffaca937",
+      "check_name": "VerbConfusion",
+      "message": "Potential HTTP verb confusion. `HEAD` is routed like `GET` but `request.get?` will return `false`",
+      "file": "app/controllers/application_controller.rb",
+      "line": 23,
+      "link": "https://brakemanscanner.org/docs/warning_types/http_verb_confusion/",
+      "code": "session[:return_to] = request.fullpath if request.get?",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "ApplicationController",
+        "method": "require_login"
+      },
+      "user_input": "request.get?",
+      "confidence": "Weak",
+      "cwe_id": [
+        352
+      ],
+      "note": "Fals positiu: només decideix si es desa session[:return_to] abans del login. Una petició HEAD no el desa i no passa res més."
+    },
+    {
+      "warning_type": "Cross-Site Scripting",
+      "warning_code": 4,
+      "fingerprint": "c39fe3008841528f71fa0339b8a2ffd6733e60ab10737d0f2d799e71225149c3",
+      "check_name": "LinkToHref",
+      "message": "Potentially unsafe model attribute in `link_to` href",
+      "file": "app/views/submissions/show.html.erb",
+      "line": 5,
+      "link": "https://brakemanscanner.org/docs/warning_types/link_to_href",
+      "code": "link_to(Submission.find(params[:submission_id]).title, (Submission.find(params[:submission_id]).url or submission_path(Submission.find(params[:submission_id]))))",
+      "render_path": [
+        {
+          "type": "controller",
+          "class": "CommentsController",
+          "method": "create",
+          "line": 50,
+          "file": "app/controllers/comments_controller.rb",
+          "rendered": {
+            "name": "submissions/show",
+            "file": "app/views/submissions/show.html.erb"
+          }
+        }
+      ],
+      "location": {
+        "type": "template",
+        "template": "submissions/show"
+      },
+      "user_input": "Submission.find(params[:submission_id]).url",
+      "confidence": "Weak",
+      "cwe_id": [
+        79
+      ],
+      "note": "Fals positiu: Submission#url_must_be_http (SUB-03) només accepta URL http:// o https:// amb host, així que l'href no pot ser javascript: ni data:."
+    },
+    {
+      "warning_type": "Cross-Site Scripting",
+      "warning_code": 4,
+      "fingerprint": "de3071959443e7e7dfb0203c6c773d4c5a3b75cd36477bcfa5fff48dd5d1c220",
+      "check_name": "LinkToHref",
+      "message": "Potentially unsafe model attribute in `link_to` href",
+      "file": "app/views/submissions/_item.html.erb",
+      "line": 3,
+      "link": "https://brakemanscanner.org/docs/warning_types/link_to_href",
+      "code": "link_to((Unresolved Model).new.title, ((Unresolved Model).new.url or submission_path((Unresolved Model).new)))",
+      "render_path": [
+        {
+          "type": "template",
+          "name": "submissions/hidden",
+          "line": 6,
+          "file": "app/views/submissions/hidden.html.erb",
+          "rendered": {
+            "name": "submissions/_item",
+            "file": "app/views/submissions/_item.html.erb"
+          }
+        }
+      ],
+      "location": {
+        "type": "template",
+        "template": "submissions/_item"
+      },
+      "user_input": "(Unresolved Model).new.url",
+      "confidence": "Weak",
+      "cwe_id": [
+        79
+      ],
+      "note": "Fals positiu: Submission#url_must_be_http (SUB-03) només accepta URL http:// o https:// amb host, així que l'href no pot ser javascript: ni data:."
+    }
+  ],
+  "brakeman_version": "8.1.0"
+}

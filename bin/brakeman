@@ -1,7 +1,8 @@
-#!/usr/bin/env ruby.exe
+#!/usr/bin/env ruby
 require "rubygems"
 require "bundler/setup"
 
-ARGV.unshift("--ensure-latest")
+# No "--ensure-latest": the CI should not fail just because a newer Brakeman
+# version exists (Dependabot opens the PRs to update it).
 
 load Gem.bin_path("brakeman", "brakeman")
